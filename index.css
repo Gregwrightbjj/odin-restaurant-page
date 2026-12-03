@@ -1,0 +1,87 @@
+/*!****************************!*\
+  !*** css ./src/styles.css ***!
+  \****************************/
+* {
+    /* Include padding and borders in an element's declared width. */
+    box-sizing: border-box;
+}
+
+body {
+    /* Remove the browser's default outer gap so the header reaches both edges. */
+    margin: 0;
+    background: #f4efe5;
+    color: #223b32;
+    font: 1rem/1.6 system-ui, sans-serif;
+}
+
+.site-header {
+    padding: 1rem;
+    background: #223b32;
+}
+
+nav {
+    /* Arrange the buttons in a row. Center them and let them wrap
+     onto another line if the browser gets too narrow. */
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+}
+
+nav button {
+    padding: 0.5rem 1rem;
+    border: 1px solid #b7c9be;
+    border-radius: 0.4rem;
+    background: transparent;
+    color: white;
+
+    /* Use the page's text styling inside the buttons too. */
+    font: inherit;
+    cursor: pointer;
+}
+
+nav button[aria-pressed="true"] {
+    /* Match just the button JavaScript marked as active. */
+    background: #e7d3a8;
+    border-color: #e7d3a8;
+    color: #223b32;
+}
+
+#content {
+    /* Cap the width at 42rem. On narrower screens, subtract 2rem
+     so the centered content leaves about 1rem on each side. */
+    width: min(42rem, calc(100% - 2rem));
+    margin: 3rem auto;
+}
+
+.page {
+    /* Home, Menu, and Contact all use class="page".
+     This one rule gives each view the same card appearance. */
+    padding: clamp(1rem, 4vw, 2.5rem);
+    border: 1px solid #d5cdbd;
+    border-radius: 0.75rem;
+    background: #fffdf9;
+}
+
+h1 {
+    margin: 0 0 1rem;
+    font-family: Georgia, serif;
+    line-height: 1.15;
+}
+
+.menu {
+    /* Remove the default bullets and indent for the restaurant menu. */
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.menu li {
+    /* Each row has two spans. Flexbox places the dish name and price
+     at opposite ends of that row. gap keeps them from touching. */
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 0.65rem 0;
+    border-bottom: 1px solid #ded7c9;
+}
