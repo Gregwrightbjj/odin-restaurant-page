@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Juniper Table</title>
+
+    <!-- ./ means index.js lives beside this HTML file.
+       Webpack follows this tag to find the JavaScript entry point. -->
+    <script type="module" src="./index.js"></script>
+</head>
+
+<body>
+    <header class="site-header">
+        <nav aria-label="Restaurant navigation">
+            <!-- These buttons switch views inside this page.
+           data-page carries the name JavaScript will look up. -->
+            <button type="button" data-page="home">Home</button>
+            <button type="button" data-page="menu">Menu</button>
+            <button type="button" data-page="contact">Contact</button>
+        </nav>
+    </header>
+
+    <!-- This is the spot JavaScript will fill with the selected view.
+       The header sits outside it so it stays on screen during a switch. -->
+    <div id="content"></div>
+</body>
+
+</html>

@@ -1,0 +1,8 @@
+# odin-restaurant-page# npm installs downloaded packages here. This folder can contain thousands
+# of files. Someone who clones the repo can regenerate it with npm install,
+# using the dependency list and lockfile we commit.
+node_modules
+
+# Webpack writes the browser-ready site here. We can rebuild this folder
+# from src/ and webpack.config.js, so ordinary source commits skip it.
+dist
