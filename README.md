@@ -2,9 +2,11 @@
 
 Juniper Table is a fictional neighborhood restaurant website for The Odin Project’s JavaScript course. The project practices building a site from several JavaScript modules with Webpack. The goal is to keep the navigation in one place and let JavaScript swap the **Home**, **Menu**, and **Contact** views inside the page. [Odin’s Restaurant Page assignment](https://www.theodinproject.com/lessons/node-path-javascript-restaurant-page)
 
-## Current checkpoint
+**Live demo** [Open Juniper Table on GitHub Pages](https://gregwrightbjj.github.io/odin-restaurant-page/)
 
-The Webpack starter is working. The page shows the three navigation buttons and prints `Restaurant JavaScript is running` in the browser Console. The next checkpoint is to render Home from its own module, then wire the buttons to the separate Menu and Contact modules.
+## What the site does
+
+Home introduces the restaurant, Menu lists the dishes and prices, and Contact shows the address and opening hours. Home opens first. Selecting a navigation button replaces the contents of `#content` and highlights the active button. The header stays in place throughout.
 
 ## How the project fits together
 
@@ -16,7 +18,9 @@ Edit src/ files → Webpack follows the imports → Chrome displays the preview
 | File or folder | What it does |
 | --- | --- |
 | `src/index.html` | Holds the header, navigation buttons, and empty `#content` element. Its module script points Webpack to `src/index.js`. |
-| `src/index.js` | Runs when the page loads. At this checkpoint it logs a message. Later it will render Home on startup and switch views on button clicks. |
+| `src/index.js` | Imports the stylesheet and view modules. It renders Home on startup, then clears and refills `#content` when a navigation button is clicked. |
+| `src/home.js`, `src/menu.js`, `src/contact.js` | Each module exports one function that builds that view and adds it to `#content`. |
+| `src/styles.css` | Styles the shared page layout, navigation, active button, and menu rows. |
 | `webpack.config.js` | Tells Webpack to start with the source HTML, emit the built site into `dist/`, and use source maps so browser errors can point back to the original files. |
 | `package.json` | Records the project settings and development tools. Its `"type": "module"` setting lets Node read the Webpack config’s `import` and `export` syntax. |
 | `package-lock.json` | Records the exact dependency versions npm resolved so the same installation can be reproduced. |
@@ -29,18 +33,27 @@ Edit src/ files → Webpack follows the imports → Chrome displays the preview
 Run these commands from the repository root, the folder that contains `package.json`.
 
 ```bash
-# Install the project's tools from the package manifests.
-npm install
+# Install the tool versions recorded in this clone's package-lock.json.
+npm ci
 
 # Build and serve a preview while you edit. Keep this terminal running.
 npx webpack serve
 ```
 
-Open [http://localhost:8080/](http://localhost:8080/) in a browser. You should see **Home**, **Menu**, and **Contact**. Open **F12 → Console** and check for `Restaurant JavaScript is running`. Save source changes and let the preview reload. If you edit `webpack.config.js`, stop the server with **Ctrl+C** and start it again so it reads the new settings.
+Open [http://localhost:8080/](http://localhost:8080/) in a browser. Home should load first. Click **Menu → Contact → Home** and confirm that each view replaces the last one, the active button changes, and the header stays in place. Save source changes and let the preview reload. If you edit `webpack.config.js`, stop the server with **Ctrl+C** and start it again so it reads the new settings.
 
 If an error in the preview points to `chrome-extension://…`, try localhost in an Incognito window with extensions off. An extension can throw an error that Webpack shows in its browser overlay even when the starter script ran.
 
 ## Build and publish
+
+Say you change the mushroom risotto from **$21 to $23** in `src/menu.js`. Save, click **Menu** in the local preview, and confirm it shows **$23**. Then run a disk build and publish it. When GitHub Pages finishes deploying, click **Menu** on the live site and confirm the price there too.
+
+```text
+npm installs tools → edit src → preview on localhost → build dist → publish
+```
+
+A price change uses the tools you already installed. If the preview shows **$23** and the live site still shows **$21**, check the disk build and deployment.
+
 
 ```bash
 # Create browser-ready files on disk for deployment.
@@ -50,13 +63,21 @@ npx webpack
 ls -l dist/index.html
 ```
 
-The development server can serve a build from memory. Running `npx webpack` separately writes the build to `dist/`. For Odin’s GitHub Pages workflow, keep source changes on `main`, then publish the contents of `dist/` at the root of the `gh-pages` branch. This lets GitHub Pages find the generated `index.html` at the publishing root. [Odin’s deployment steps](https://www.theodinproject.com/lessons/node-path-javascript-restaurant-page#deployment)
+The development server can serve a build from memory. For GitHub Pages, `npx webpack` writes the actual files to disk. This project generates `dist/index.html`, `dist/index.mjs`, and `dist/index.css`. Pages serves the files already present on the selected branch.
+
+| Location | What it holds |
+| --- | --- |
+| `main` | The source files, npm manifests, and Webpack config. Edit and commit here. |
+| Local `gh-pages` | A deployment branch where the generated files are committed inside `dist/`. |
+| GitHub’s `gh-pages` | The contents of `dist/` at the branch root. GitHub Pages serves `index.html` from this location. |
+
+To publish a new version, commit and push your edits on `main`, merge `main` into your local `gh-pages`, and run the build. Stage and commit `dist/` from the local deployment branch. Then run `git subtree push --prefix dist origin gh-pages` to publish just that folder’s contents. Return to `main` for further edits. GitHub Pages uses **Deploy from a branch**, `gh-pages`, and `/ (root)`. [Odin’s deployment steps](https://www.theodinproject.com/lessons/node-path-javascript-restaurant-page#deployment)
 
 ## Project checklist
 
 - [x] Create the GitHub repository and clone it over SSH.
 - [x] Set up npm, Webpack, and the ignore rules for generated files.
 - [x] Verify that Webpack serves the shell and runs its JavaScript.
-- [ ] Render Home from a JavaScript module.
-- [ ] Add separate Menu and Contact modules and connect the navigation.
-- [ ] Build and publish the site, then test all three views on GitHub Pages.
+- [x] Render Home from a JavaScript module.
+- [x] Add separate Menu and Contact modules and connect the navigation.
+- [x] Build and publish the site on GitHub Pages.
