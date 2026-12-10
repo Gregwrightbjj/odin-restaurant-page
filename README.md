@@ -33,10 +33,11 @@ Edit src/ files → Webpack follows the imports → Chrome displays the preview
 Run these commands from the repository root, the folder that contains `package.json`.
 
 ```bash
-# Install the tool versions recorded in this clone's package-lock.json.
+# Install the tool versions recorded in package-lock.json. Expect node_modules/.
 npm ci
 
-# Build and serve a preview while you edit. Keep this terminal running.
+# Start a local preview and leave it running. Open the printed URL and
+# expect the Home view and buttons for Home, Menu, and Contact.
 npx webpack serve
 ```
 
@@ -67,7 +68,7 @@ A price change uses the tools you already installed. If the preview shows **$23*
 
 
 ```bash
-# Create browser-ready files on disk for deployment.
+# Build the browser-ready site. Expect Webpack to compile and write dist/.
 npx webpack
 
 # Verify that the build has an HTML entry page.
