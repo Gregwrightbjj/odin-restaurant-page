@@ -6,6 +6,10 @@ Juniper Table is a fictional neighborhood restaurant website for The Odin Projec
 
 ## Visual walkthrough
 
+![Juniper Table homepage with Home, Menu, and Contact buttons](docs/screenshots/restaurant-browser.png)
+
+**How to read it.** The buttons stay at the top. The light panel below them changes as you choose a tab.
+
 Click between Home, Menu, and Contact and watch the content change below the same navigation. [Open the project walkthrough](https://github.com/Gregwrightbjj/Full_Stack/blob/main/PROJECT_CHEAT_SHEETS/odin-restaurant-page.md)
 
 ## What the site does
