@@ -1,4 +1,4 @@
-# Juniper Table
+# Project 10 · Juniper Table
 
 Juniper Table is a fictional neighborhood restaurant website for The Odin Project’s JavaScript course. The project practices building a site from several JavaScript modules with Webpack. The goal is to keep the navigation in one place and let JavaScript swap the **Home**, **Menu**, and **Contact** views inside the page. [Odin’s Restaurant Page assignment](https://www.theodinproject.com/lessons/node-path-javascript-restaurant-page)
 
