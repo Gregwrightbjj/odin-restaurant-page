@@ -36,6 +36,8 @@ Edit src/ files → Webpack follows the imports → Chrome displays the preview
 
 **npm** installs the development tools. **Webpack** follows the HTML and JavaScript imports to build the site. **webpack-dev-server** serves the development build locally and rebuilds as files change.
 
+**What you just did.** You made three views share one set of navigation buttons. Clicking **Menu** changes the content below the buttons. Clicking **Home** puts the homepage back in that same space.
+
 ## Run it locally
 
 Run these commands from the repository root, the folder that contains `package.json`.
@@ -92,6 +94,15 @@ The development server can serve a build from memory. For GitHub Pages, `npx web
 | GitHub’s `gh-pages` | The contents of `dist/` at the branch root. GitHub Pages serves `index.html` from this location. |
 
 To publish a new version, commit and push your edits on `main`, merge `main` into your local `gh-pages`, and run the build. Stage and commit `dist/` from the local deployment branch. Then run `git subtree push --prefix dist origin gh-pages` to publish just that folder’s contents. Return to `main` for further edits. GitHub Pages uses **Deploy from a branch**, `gh-pages`, and `/ (root)`. [Odin’s deployment steps](https://www.theodinproject.com/lessons/node-path-javascript-restaurant-page#deployment)
+
+## If you get stuck
+
+| What you see | What it means | What to check first |
+| --- | --- | --- |
+| **Home** appears, but clicking **Menu** does nothing. | The page loaded. The click handler may be missing or unable to call the Menu function. | Check the first browser Console error, then compare the Menu button selector with `src/index.js`. |
+| The built site is blank while the preview works. | The deployed browser may not have received all the files the built HTML points to. | Open **Network** and refresh. For a script `404`, compare its URL with the published files. [Webpack troubleshooting](https://github.com/Gregwrightbjj/odin-webpack-starter#troubleshooting) |
+
+**How to read it.** Watch the navigation buttons and the area beneath them. The buttons stay in place while the content section changes.
 
 ## Project checklist
 
