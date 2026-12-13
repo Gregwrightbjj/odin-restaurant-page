@@ -51,6 +51,8 @@ npm ci
 npx webpack serve
 ```
 
+**What these commands do.** npm installs the versions recorded in the lockfile into node_modules. Webpack starts the local development preview.
+
 Open [http://localhost:8080/](http://localhost:8080/) in a browser. Home should load first. Click **Menu → Contact → Home** and confirm that each view replaces the last one, the active button changes, and the header stays in place. Save source changes and let the preview reload. If you edit `webpack.config.js`, stop the server with **Ctrl+C** and start it again so it reads the new settings.
 
 If an error in the preview points to `chrome-extension://…`, try localhost in an Incognito window with extensions off. An extension can throw an error that Webpack shows in its browser overlay even when the starter script ran.
@@ -63,6 +65,8 @@ If refreshing still shows the old page, check whether Webpack compiles again aft
 # Check for file changes every second during this preview session.
 WATCHPACK_POLLING=1000 CHOKIDAR_USEPOLLING=true CHOKIDAR_INTERVAL=1000 npx webpack serve
 ```
+
+**What these commands do.** Webpack starts the local development preview and polls for file changes with these settings.
 
 Save a small change in `src/`. The terminal should compile while the same server keeps running. If the red overlay points to `chrome-extension://`, test the same URL in Incognito with the extension off. [Permanent setup and browser troubleshooting](https://github.com/Gregwrightbjj/Full_Stack/blob/main/JAVASCRIPT_CHEAT_SHEET.md#fix-stale-webpack-previews-and-live-reload-in-wsl)
 
@@ -85,6 +89,8 @@ npx webpack
 ls -l dist/index.html
 ```
 
+**What these commands do.** Webpack builds the browser-ready files in dist and the file listing checks that dist/index.html exists.
+
 The development server can serve a build from memory. For GitHub Pages, `npx webpack` writes the actual files to disk. This project generates `dist/index.html`, `dist/index.mjs`, and `dist/index.css`. Pages serves the files already present on the selected branch.
 
 | Location | What it holds |
@@ -94,6 +100,8 @@ The development server can serve a build from memory. For GitHub Pages, `npx web
 | GitHub’s `gh-pages` | The contents of `dist/` at the branch root. GitHub Pages serves `index.html` from this location. |
 
 To publish a new version, commit and push your edits on `main`, merge `main` into your local `gh-pages`, and run the build. Stage and commit `dist/` from the local deployment branch. Then run `git subtree push --prefix dist origin gh-pages` to publish just that folder’s contents. Return to `main` for further edits. GitHub Pages uses **Deploy from a branch**, `gh-pages`, and `/ (root)`. [Odin’s deployment steps](https://www.theodinproject.com/lessons/node-path-javascript-restaurant-page#deployment)
+
+**Follow one example.** Click **Menu** while Home is showing. JavaScript clears the children inside `#content`, then the Menu function puts new elements in that same box. The navigation buttons sit outside that box, so they stay available. In **Elements**, watch the heading inside `#content` change when you click **Home** again.
 
 ## If you get stuck
 
