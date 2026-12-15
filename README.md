@@ -120,3 +120,7 @@ To publish a new version, commit and push your edits on `main`, merge `main` int
 - [x] Render Home from a JavaScript module.
 - [x] Add separate Menu and Contact modules and connect the navigation.
 - [x] Build and publish the site on GitHub Pages.
+
+## What you just did
+
+You made three tabs share the same page. Clicking **Menu** replaces what’s inside `#content` and leaves the navigation in place. Changing the risotto price in the source, checking the preview, then rebuilding connects an edit you make to the copy someone opens online.
